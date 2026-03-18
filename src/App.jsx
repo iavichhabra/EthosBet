@@ -752,15 +752,98 @@ const S = [
   '  .footer a{color:var(--gold2);text-decoration:none;font-weight:700;transition:color .15s}',
   '  .footer a:hover{color:var(--gold3)}',
   '',
-  '  /* mobile */',
-  '  .mbb{display:none;position:fixed;top:10px;left:10px;z-index:200;background:var(--bg2);border:1px solid var(--b2);border-radius:8px;width:38px;height:38px;align-items:center;justify-content:center;cursor:pointer;color:var(--t)}',
+  '  /* mobile menu button */',
+  '  .mbb{display:none;position:fixed;top:10px;left:10px;z-index:200;background:var(--bg2);border:1px solid var(--b2);border-radius:8px;width:36px;height:36px;align-items:center;justify-content:center;cursor:pointer;color:var(--t)}',
+  '  /* mobile bottom nav */',
+  '  .mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--b);z-index:150;padding:6px 0 env(safe-area-inset-bottom,6px)}',
+  '  .mob-nav-inner{display:flex;justify-content:space-around;align-items:center}',
+  '  .mob-nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;cursor:pointer;color:var(--t3);transition:color .15s;flex:1;text-align:center}',
+  '  .mob-nav-item.on{color:var(--gold2)}',
+  '  .mob-nav-item .mni-icon{font-size:18px;line-height:1}',
+  '  .mob-nav-item .mni-label{font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}',
   '  @keyframes ti{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}',
+  '',
   '  @media(max-width:768px){',
-  '    .sidebar{transform:translateX(-100%)}.sidebar.op{transform:translateX(0)}',
-  '    .main{margin-left:0}.mbb{display:flex}',
-  '    .page{padding:60px 14px 20px}',
+  '    /* sidebar slides in/out */',
+  '    .sidebar{transform:translateX(-100%);width:240px}',
+  '    .sidebar.op{transform:translateX(0)}',
+  '    .main{margin-left:0}',
+  '    .mbb{display:flex}',
+  '    .mob-nav{display:block}',
+  '',
+  '    /* page layout */',
+  '    .page{padding:14px 12px 80px}',
+  '    .topbar{padding:0 10px 0 52px;height:46px}',
+  '    .tb-xp-chip{padding:4px 8px!important}',
+  '    .tb-xp-label{display:none!important}',
+  '    .user-chip{max-width:100px;font-size:11px;padding:3px 8px 3px 4px}',
+  '',
+  '    /* grids */',
   '    .g2,.g4,.g3{grid-template-columns:1fr}',
-  '    .lnum{font-size:52px}',
+  '    .dash-stats{grid-template-columns:1fr 1fr!important;gap:8px!important}',
+  '    .game-cards-grid{grid-template-columns:1fr 1fr!important;gap:8px!important}',
+  '    .game-cards-grid > div{aspect-ratio:1/1!important}',
+  '',
+  '    /* dashboard */',
+  '    .dash-hero-row{flex-direction:column!important;gap:10px!important}',
+  '    .dash-hero-bal{text-align:left!important}',
+  '    .dash-hero-avatar{width:40px!important;height:40px!important}',
+  '',
+  '    /* bets table responsive grid */',
+  '    .bets-row{grid-template-columns:1.5fr 1fr 60px!important}',
+  '    .bets-col-time,.bets-col-payout{display:none!important}',
+  '',
+  '    /* cards */',
+  '    .card{padding:12px}',
+  '    .gcrd{padding:14px}',
+  '',
+  '    /* game tabs */',
+  '    .game-tabs-wrap{padding-bottom:4px}',
+  '    .game-tab{padding:0 10px;font-size:12px;height:38px}',
+  '',
+  '    /* bet bar */',
+  '    .bb-row{flex-wrap:wrap;gap:6px}',
+  '    .bb-row button{flex:1;min-width:58px;font-size:12px!important;padding:7px 6px!important}',
+  '',
+  '    /* game displays */',
+  '    .lnum{font-size:48px}',
+  '    canvas{max-width:100%!important;height:auto!important}',
+  '    .mines-grid-wrap{max-width:100%!important}',
+  '    .roulette-outer{max-width:260px!important;max-height:260px!important}',
+  '',
+  '    /* deposit/withdraw */',
+  '    .cpr{flex-wrap:wrap}',
+  '    .cpv{font-size:11px!important;word-break:break-all}',
+  '',
+  '    /* landing page */',
+  '    .land{padding:28px 16px}',
+  '    .land-layout{padding:24px 16px 40px!important;gap:32px!important;min-height:auto!important;justify-content:flex-start!important;padding-top:60px!important}',
+  '    .land-logo{font-size:clamp(38px,11vw,68px)!important}',
+  '    .land-sub{font-size:16px!important}',
+  '    .land-games{gap:5px}',
+  '    .land-game-pill{padding:5px 10px;font-size:12px}',
+  '    .stat-row{gap:14px;margin-top:20px!important}',
+  '    .stat-pill-v{font-size:20px!important}',
+  '',
+  '    /* sign in card */',
+  '    .signin-card{padding:22px 18px;max-width:100%}',
+  '    .signin-header{font-size:20px!important}',
+  '',
+  '    /* admin */',
+  '    .ats{overflow-x:auto;-webkit-overflow-scrolling:touch;gap:0}',
+  '    .at{white-space:nowrap;font-size:11px;padding:6px 10px}',
+  '',
+  '    /* topbar title hide on small */',
+  '    .topbar-title{font-size:13px!important}',
+  '  }',
+  '',
+  '  @media(max-width:420px){',
+  '    .game-cards-grid{grid-template-columns:1fr 1fr!important}',
+  '    .dash-stats{grid-template-columns:1fr 1fr!important}',
+  '    .game-tab{padding:0 7px;font-size:11px}',
+  '    .land-logo{font-size:clamp(34px,10vw,56px)!important}',
+  '    .stat-row{flex-wrap:wrap;justify-content:center}',
+  '    .topbar-title{display:none!important}',
   '  }',
 ].join("\n");
 
@@ -933,21 +1016,21 @@ function Dashboard({ user, bets, setPage }) {
       }}>
         <div style={{ position:"absolute", top:0, left:0, right:0, height:1, background:"linear-gradient(90deg,transparent,var(--gold),transparent)" }} />
         <div style={{ position:"absolute", right:20, top:"50%", transform:"translateY(-50%)", fontSize:80, opacity:.06, userSelect:"none" }}>🎰</div>
-        <div style={{ display:"flex", alignItems:"center", gap:16, flexWrap:"wrap" }}>
+        <div className="dash-hero-row" style={{ display:"flex", alignItems:"center", gap:16, flexWrap:"wrap" }}>
           {user?.ethos_avatar && (
             <div style={{ position:"relative", flexShrink:0 }}>
-              <img src={user.ethos_avatar} alt="" style={{ width:52, height:52, borderRadius:"50%", objectFit:"cover", border:"2px solid rgba(240,192,64,.4)" }} />
-              <div style={{ position:"absolute", bottom:0, right:0, width:13, height:13, borderRadius:"50%", background:"var(--gn2)", border:"2px solid var(--bg)" }} />
+              <img src={user.ethos_avatar} alt="" style={{ width:48, height:48, borderRadius:"50%", objectFit:"cover", border:"2px solid rgba(240,192,64,.4)" }} />
+              <div style={{ position:"absolute", bottom:0, right:0, width:12, height:12, borderRadius:"50%", background:"var(--gn2)", border:"2px solid var(--bg)" }} />
             </div>
           )}
           <div style={{ flex:1, minWidth:0 }}>
-            <div style={{ fontSize:13, color:"var(--t3)", letterSpacing:"1.5px", textTransform:"uppercase", fontWeight:700, marginBottom:3 }}>Welcome back</div>
-            <div style={{ fontSize:17, fontWeight:800, color:"var(--cr)", letterSpacing:"-.3px" }}>
+            <div style={{ fontSize:12, color:"var(--t3)", letterSpacing:"1.5px", textTransform:"uppercase", fontWeight:700, marginBottom:3 }}>Welcome back</div>
+            <div style={{ fontSize:16, fontWeight:800, color:"var(--cr)", letterSpacing:"-.3px" }}>
               {user?.ethos_display || (user?.ethos_username ? `@${user.ethos_username}` : "Player")}
             </div>
-            {user?.ethos_score != null && <div style={{ fontSize:13, color:"var(--t3)", marginTop:2 }}>Ethos Score <span style={{ color:"var(--gold2)", fontWeight:700 }}>{user.ethos_score.toLocaleString()}</span></div>}
+            {user?.ethos_score != null && <div style={{ fontSize:12, color:"var(--t3)", marginTop:2 }}>Ethos Score <span style={{ color:"var(--gold2)", fontWeight:700 }}>{user.ethos_score.toLocaleString()}</span></div>}
           </div>
-          <div style={{ textAlign:"right", flexShrink:0 }}>
+          <div className="dash-hero-bal" style={{ textAlign:"right", flexShrink:0 }}>
             <div style={{ fontSize:11, color:"var(--t3)", letterSpacing:"2px", textTransform:"uppercase", fontWeight:700 }}>Balance</div>
             <div style={{ fontSize:24, fontWeight:900, background:"linear-gradient(135deg,var(--gold),var(--gold2))", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", lineHeight:1.1 }}>
               {(user?.xp_balance || 0).toLocaleString()}
@@ -958,7 +1041,7 @@ function Dashboard({ user, bets, setPage }) {
       </div>
 
       {/* Stats row */}
-      <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12, marginBottom:28 }}>
+      <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12, marginBottom:28 }} className="dash-stats">
         {[
           { l:"Balance", v:(user?.xp_balance||0).toLocaleString(), s:"XP credits", c:"var(--gold2)", icon:"🪙" },
           { l:"Wagered",  v:wag.toLocaleString(),  s:"all time",      c:"var(--t)",   icon:"📊" },
@@ -985,7 +1068,7 @@ function Dashboard({ user, bets, setPage }) {
             Play All →
           </button>
         </div>
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12 }}>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12 }} className="game-cards-grid">
           {GAME_CARDS.map((g, idx) => (
             <div key={g.id} onClick={() => setPage("games")}
               style={{ position:"relative", borderRadius:14, overflow:"hidden", cursor:"pointer",
@@ -1031,26 +1114,25 @@ function Dashboard({ user, bets, setPage }) {
         ) : (
           <div>
             {/* Header */}
-            <div style={{ display:"grid", gridTemplateColumns:"1.5fr 1fr 80px 1fr 100px", gap:8, padding:"8px 18px", borderBottom:"1px solid var(--b)" }}>
-              {["Game","Wager","Result","Payout","Time"].map(h => (
-                <div key={h} style={{ fontSize:11, fontWeight:700, color:"var(--t3)", letterSpacing:"1px", textTransform:"uppercase" }}>{h}</div>
+            <div className="bets-row" style={{ display:"grid", gridTemplateColumns:"1.5fr 1fr 70px 1fr 90px", gap:8, padding:"8px 14px", borderBottom:"1px solid var(--b)" }}>
+              {["Game","Wager","Result","Payout","Time"].map((h) => (
+                <div key={h} style={{ fontSize:10, fontWeight:700, color:"var(--t3)", letterSpacing:"1px", textTransform:"uppercase" }} className={h==="Time"?"bets-col-time":h==="Payout"?"bets-col-payout":""}>{h}</div>
               ))}
             </div>
             {bets.slice(0,20).map((b, i) => (
-              <div key={b.id} style={{ display:"grid", gridTemplateColumns:"1.5fr 1fr 80px 1fr 100px", gap:8,
-                padding:"10px 18px", borderBottom:"1px solid var(--b)", alignItems:"center",
-                background: i%2===0 ? "transparent" : "rgba(255,255,255,.01)",
-                animation:`fadeUp .3s ${i*0.03}s both` }}>
-                <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-                  <span style={{ fontSize:16 }}>{GAME_CARDS.find(g=>g.id===b.game_type)?.emoji||"🎮"}</span>
-                  <span style={{ fontSize:14, fontWeight:600, color:"var(--cr)", textTransform:"capitalize" }}>{(b.game_type||"").replace("_"," ")}</span>
+              <div key={b.id} className="bets-row" style={{ display:"grid", gridTemplateColumns:"1.5fr 1fr 70px 1fr 90px", gap:8,
+                padding:"9px 14px", borderBottom:"1px solid var(--b)", alignItems:"center",
+                background: i%2===0 ? "transparent" : "rgba(255,255,255,.01)" }}>
+                <div style={{ display:"flex", alignItems:"center", gap:6 }}>
+                  <span style={{ fontSize:14 }}>{GAME_CARDS.find(g=>g.id===b.game_type)?.emoji||"🎮"}</span>
+                  <span style={{ fontSize:12, fontWeight:600, color:"var(--cr)", textTransform:"capitalize" }}>{(b.game_type||"").replace("_"," ")}</span>
                 </div>
-                <div style={{ fontSize:14, fontFamily:"'Space Mono',monospace", color:"var(--t2)" }}>{(b.bet_amount||0).toLocaleString()} XP</div>
-                <div><span className={`badge ${b.result==="win"?"bw":"bl"}`}>{b.result}</span></div>
-                <div style={{ fontSize:14, fontFamily:"'Space Mono',monospace", color:b.payout>0?"var(--gn2)":"var(--t3)", fontWeight:600 }}>
+                <div style={{ fontSize:12, fontFamily:"'Space Mono',monospace", color:"var(--t2)" }}>{(b.bet_amount||0).toLocaleString()} XP</div>
+                <div><span className={`badge ${b.result==="win"?"bw":"bl"}`} style={{ fontSize:10, padding:"2px 6px" }}>{b.result}</span></div>
+                <div className="bets-col-payout" style={{ fontSize:12, fontFamily:"'Space Mono',monospace", color:b.payout>0?"var(--gn2)":"var(--t3)", fontWeight:600 }}>
                   {b.payout>0?"+":""}{(b.payout||0).toLocaleString()} XP
                 </div>
-                <div style={{ fontSize:12, color:"var(--t3)" }}>{new Date(b.created_at).toLocaleString("en",{hour:"2-digit",minute:"2-digit"})}</div>
+                <div className="bets-col-time" style={{ fontSize:11, color:"var(--t3)" }}>{new Date(b.created_at).toLocaleString("en",{hour:"2-digit",minute:"2-digit"})}</div>
               </div>
             ))}
           </div>
@@ -1060,7 +1142,7 @@ function Dashboard({ user, bets, setPage }) {
   );
 }
 
-function Deposit({ user, onDeposit, toast, depositLock }) {
+function Deposit({ user, onDeposit, toast, depositLock, setUser }) {
   const [busy, setBusy] = useState(false);
   const [deps, setDeps] = useState([]);
   const [log,  setLog]  = useState(""); // debug log shown on screen
@@ -1150,7 +1232,6 @@ function Deposit({ user, onDeposit, toast, depositLock }) {
 
         const updated = { ...u2, xp_balance: newBal };
         userRef2.current = updated;
-        userRef.current  = updated;
         setUser(updated);
         setDeps(prev => [dep, ...prev]);
         found++;
@@ -2831,7 +2912,7 @@ function LimboGame({ user, updBal, addBet, toast }) {
   );
 }
 
-function Withdraw({ user, updBal, toast }) {
+function Withdraw({ user, updBal, toast, setUser }) {
   const [amt,  setAmt]  = useState("");
   const [busy, setBusy] = useState(false);
   const [wds,  setWds]  = useState([]);
@@ -2876,8 +2957,6 @@ function Withdraw({ user, updBal, toast }) {
     try {
       const newBal = Math.max(0, (user.xp_balance || 0) - gross);
       await DB.updateBalance(user.wallet, newBal);
-      // Update state directly with known newBal — don't use updBal(delta) which reads stale closure
-      userRef.current = { ...(userRef.current || user), xp_balance: newBal };
       setUser(u => ({ ...u, xp_balance: newBal }));
       // Store the NET amount (what player actually receives via tip)
       const wd = await DB.addWithdrawal(user.wallet, user.id, net, user.ethos_username);
@@ -3891,10 +3970,10 @@ function AppInner() {
           <div style={{
             position:"relative", zIndex:1, display:"flex", alignItems:"center",
             justifyContent:"center", minHeight:"100vh", padding:"40px 20px",
-            gap:80, flexWrap:"wrap",
-          }}>
+            gap:60, flexWrap:"wrap",
+          }} className="land-layout">
             {/* LEFT — hero text */}
-            <div style={{ textAlign:"left", maxWidth:460 }}>
+            <div style={{ textAlign:"left", maxWidth:440, minWidth:0, flex:"1 1 300px" }}>
               <div className="land-eyebrow">Ethos Network · XP Casino</div>
               <h1 className="land-logo">
                 Ethos<span className="land-logo-accent">Bet</span>
@@ -4058,22 +4137,21 @@ function AppInner() {
         <div className="main">
           {/* Topbar */}
           <div className="topbar">
-            <div style={{ display:"flex", alignItems:"center", gap:12 }}>
-              <div style={{ fontSize:16, fontWeight:700, color:"var(--cr)", letterSpacing:"-.2px" }}>
+            <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+              <div className="topbar-title" style={{ fontSize:14, fontWeight:700, color:"var(--cr)", letterSpacing:"-.2px" }}>
                 {NAV.find(n => n.id === page)?.lb || "EthosBet"}
               </div>
             </div>
             <div className="tb-right">
-              {/* balance chip */}
-              <div style={{ display:"flex", alignItems:"center", gap:6, background:"rgba(240,192,64,.08)", border:"1px solid rgba(240,192,64,.18)", borderRadius:8, padding:"5px 12px" }}>
-                <span>🪙</span>
-                <span style={{ fontSize:15, fontWeight:800, background:"linear-gradient(135deg,var(--gold),var(--gold2))", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>
+              <div className="tb-xp-chip" style={{ display:"flex", alignItems:"center", gap:5, background:"rgba(240,192,64,.08)", border:"1px solid rgba(240,192,64,.18)", borderRadius:7, padding:"4px 10px" }}>
+                <span style={{ fontSize:13 }}>🪙</span>
+                <span style={{ fontSize:13, fontWeight:800, background:"linear-gradient(135deg,var(--gold),var(--gold2))", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>
                   {(user?.xp_balance||0).toLocaleString()}
                 </span>
-                <span style={{ fontSize:12, color:"var(--t3)" }}>XP</span>
+                <span className="tb-xp-label" style={{ fontSize:11, color:"var(--t3)" }}>XP</span>
               </div>
               <div className="user-chip" onClick={() => setPage("dashboard")}>
-                <div className="av" style={{ width:24, height:24, fontSize:12 }}>
+                <div className="av" style={{ width:22, height:22, fontSize:11 }}>
                   {user?.ethos_avatar ? <img src={user.ethos_avatar} alt="" /> : displayName[0]?.toUpperCase()}
                 </div>
                 {displayName}
@@ -4083,8 +4161,8 @@ function AppInner() {
 
           {page === "dashboard"     && <Dashboard   user={user} bets={bets} setPage={setPage} />}
           {page === "games"         && <Games        user={user} updBal={updBal} addBet={addBet} toast={toast} />}
-          {page === "deposit"       && <Deposit      user={user} onDeposit={updBal} toast={toast} depositLock={depositLock} />}
-          {page === "withdraw"      && <Withdraw     user={user} updBal={updBal} toast={toast} />}
+          {page === "deposit"       && <Deposit      user={user} onDeposit={updBal} toast={toast} depositLock={depositLock} setUser={setUser} />}
+          {page === "withdraw"      && <Withdraw     user={user} updBal={updBal} toast={toast} setUser={setUser} />}
           {page === "provably-fair" && <ProvablyFair />}
           {page === "admin"         && (isAdmin ? <Admin toast={toast} /> : (
             <div className="page">
@@ -4106,6 +4184,25 @@ function AppInner() {
           </div>
         </div>
       </div>
+      {/* Mobile bottom nav */}
+      <div className="mob-nav">
+        <div className="mob-nav-inner">
+          {[
+            { id:"dashboard", icon:"🏠", label:"Home" },
+            { id:"games",     icon:"🎮", label:"Games" },
+            { id:"deposit",   icon:"💰", label:"Deposit" },
+            { id:"withdraw",  icon:"📤", label:"Withdraw" },
+            ...(isAdmin ? [{ id:"admin", icon:"⚙️", label:"Admin" }] : []),
+          ].map(item => (
+            <div key={item.id} className={`mob-nav-item ${page===item.id?"on":""}`}
+              onClick={() => { setPage(item.id); setSb(false); }}>
+              <div className="mni-icon">{item.icon}</div>
+              <div className="mni-label">{item.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <Toasts list={toasts} />
     </>
   );
